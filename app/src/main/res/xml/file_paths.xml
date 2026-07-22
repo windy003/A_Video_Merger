@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- getExternalFilesDir(Environment.DIRECTORY_MOVIES) -->
+    <external-files-path name="movies" path="Movies/" />
+    <external-files-path name="output" path="output/" />
+    <files-path name="internal" path="." />
+    <cache-path name="cache" path="." />
+    <!-- Environment.getExternalStorageDirectory()，用于分享/播放导出到公共目录的成片 -->
+    <external-path name="external_storage" path="." />
+</paths>
