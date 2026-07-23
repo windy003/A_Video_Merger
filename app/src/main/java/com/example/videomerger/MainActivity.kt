@@ -308,8 +308,7 @@ class MainActivity : AppCompatActivity() {
         AlertDialog.Builder(this)
             .setTitle("合并完成")
             .setMessage("已保存到：\n${file.absolutePath}")
-            .setPositiveButton("分享") { _, _ -> shareFile(file) }
-            .setNegativeButton("关闭", null)
+            .setPositiveButton("关闭", null)
             .show()
     }
 
@@ -324,16 +323,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun contentUriFor(file: File): Uri =
         FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
-
-    private fun shareFile(file: File) {
-        val uri = contentUriFor(file)
-        val share = Intent(Intent.ACTION_SEND).apply {
-            type = "video/mp4"
-            putExtra(Intent.EXTRA_STREAM, uri)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        startActivity(Intent.createChooser(share, "分享视频"))
-    }
 
     companion object {
         /** 导出目录名：内部存储根目录下的 "1"（/存储卡0/1）。 */
